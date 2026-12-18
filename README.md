@@ -42,14 +42,33 @@ For evaluation replay alone, `requirements-eval.txt` installs just NumPy. The fu
 
 ## Run the interactive assistant
 
-Using the same environment, copy `.env.example` to `.env` and set your own `OPENAI_API_KEY`:
+### Packaged web UI (Starlette + React)
+
+Build the frontend once (Node 18+) and start the thin Starlette server using the same Python environment (no additional Python packages required beyond `requirements-dev-lock.txt`):
+
+```powershell
+cd frontend
+npm install
+npm run build
+cd ..
+.\.venv\Scripts\python.exe -m uvicorn api.server:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/` to explore:
+- **Overview (`/`):** Multi-plane visual cover and reserved holdout summary.
+- **Study Room (`/study`):** Upload PDF/DOCX documents, stream live LangGraph grading steps and accepted source excerpts, or toggle **Offline Demo** mode (scripted model + deterministic fake embeddings, no API key required) to test grounded citations and deterministic abstention.
+- **Retrieval Lab (`/lab`):** Read-only interactive comparison of BM25, dense, hybrid RRF, and cross-encoder reranking across the committed development and reserved holdout artifacts.
+
+To use live OpenAI models in Study Room, copy `.env.example` to `.env` and set `OPENAI_API_KEY`. Interactive live mode uses the configured OpenAI models and sends document text to that API.
+
+### Legacy Streamlit UI
+
+The original Streamlit prototype remains available unchanged:
 
 ```powershell
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
-
-Upload a PDF/DOCX, ask a question, and inspect the source excerpts and workflow events. Interactive mode uses the configured OpenAI models and sends document text to that API. Live API generation is separate from the offline checks.
 
 ## Architecture
 
@@ -69,7 +88,7 @@ The app uses a linear LangGraph workflow and top-4 in-memory retrieval. The four
 
 | Part | Implementation |
 |---|---|
-| Agent and UI | Python, LangGraph, LangChain, Streamlit |
+| Agent and UI | Python, LangGraph, LangChain, Starlette + React/Vite (legacy Streamlit preserved) |
 | Live models | Configurable OpenAI chat and embedding models |
 | Retrieval experiments | BM25, NumPy cosine search, RRF, local BGE embeddings, MiniLM cross-encoder |
 | Documents and provenance | pypdf, python-docx; pinned CPython RST corpus for evaluation |
@@ -79,6 +98,8 @@ The app uses a linear LangGraph workflow and top-4 in-memory retrieval. The four
 
 | Entry point | What to inspect |
 |---|---|
+| [api/server.py](api/server.py) | Thin Starlette HTTP/SSE adapter over `src/` and frozen evaluation JSONs |
+| [frontend/](frontend/) | React + TypeScript + Vite packaged web UI (Overview, Study Room, Retrieval Lab) |
 | [src/rag_agent.py](src/rag_agent.py) | Graph flow, accepted evidence, completion/memory ordering |
 | [tests/test_agent.py](tests/test_agent.py) | Normal flow and failure regressions |
 | [evaluation/pilot/README.md](evaluation/pilot/README.md) | Data, experiments, review protocols and result snapshots |
