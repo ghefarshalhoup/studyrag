@@ -8,6 +8,8 @@ StudyRAG answers questions about PDF/DOCX documents using retrieved context and 
 
 [Engineering case study](docs/CASE_STUDY.md) · [Final findings](evaluation/pilot/runs/heldout-metrics-v1/FINDINGS.md) · [Demo walkthrough](docs/DEMO.md)
 
+![StudyRAG overview cover: Answers earned from verified evidence.](docs/assets/ui-overview.png)
+
 ## Engineering focus
 
 - **Explicit state and failure handling:** rejected evidence stays rejected; no accepted evidence yields a deterministic abstention; completed answers are saved before a completion event is emitted.
@@ -60,6 +62,16 @@ Open `http://127.0.0.1:8000/` to explore:
 - **Retrieval Lab (`/lab`):** Read-only interactive comparison of BM25, dense, hybrid RRF, and cross-encoder reranking across the committed development and reserved holdout artifacts.
 
 To use live OpenAI models in Study Room, copy `.env.example` to `.env` and set `OPENAI_API_KEY`. Interactive live mode uses the configured OpenAI models and sends document text to that API.
+
+### Interface walkthrough (Offline Demo & frozen holdout replay)
+
+| Grounded answer with accepted source excerpt | Deterministic abstention with 4-stage grading trace |
+|---|---|
+| ![Study Room grounded citation with accepted source excerpt](docs/assets/ui-study-grounded.png) | ![Study Room deterministic abstention and LangGraph grading trace](docs/assets/ui-study-abstention.png) |
+
+**Retrieval Lab (`/lab`):** interactive comparison of BM25, dense, hybrid RRF, and cross-encoder reranking across the 16 reserved holdout questions and 20 development queries, including concrete reranker regressions (`heldout-003`):
+
+![Retrieval Lab comparing BM25, dense, hybrid RRF, and reranked hybrid with per-question regression inspection](docs/assets/ui-retrieval-lab.png)
 
 ### Legacy Streamlit UI
 
