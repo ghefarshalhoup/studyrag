@@ -1,4 +1,4 @@
-# Portfolio package
+# Release notes
 
 ## Included
 
@@ -7,7 +7,7 @@
 - BM25, local dense cosine, RRF hybrid and cross-encoder reranking experiments over 250 frozen chunks from 12 public CPython tutorial chapters.
 - Twenty development questions and a separately frozen final set of sixteen, with explicit AI-reviewed pooled passage judgments.
 - Saved vectors/logits, configuration and code fingerprints, replay commands, nDCG/MRR/precision/pooled recall, CPU timings and failure analysis.
-- A short engineering case study, final-results figure, offline demonstration, reproducible dependency snapshots and offline CI workflow.
+- An engineering case study, final-results figure, offline demonstration, reproducible dependency snapshots and offline CI workflow.
 
 ## Main finding
 
@@ -17,14 +17,4 @@ The reranker's development gain did not establish a clear practical benefit in t
 
 These are small, same-corpus, AI-reviewed retrieval experiments. No independent human-gold labels, production deployment, generated-answer accuracy, verified citations or measured abstention reliability are claimed. The original course robustness experiment is preserved separately as historical work.
 
-Python 3.13 on Windows CPU is the verified environment. Model-free replay does not require downloaded weights. The live app requires a user-supplied OpenAI API key.
-
-## Publication
-
-Repository: https://github.com/ghefarshalhoup/studyrag
-
-Suggested commit title: `Package StudyRAG with reproducible retrieval evaluation and portfolio documentation`
-
-Suggested release title: `StudyRAG: reproducible retrieval evaluation`
-
-The prepared source archive excludes Git history, local environments, API keys, model weights and reproduction scratch output. It includes the public corpus's attribution/license and a file-level SHA-256 manifest. Local checks do not assert that GitHub-hosted CI has already run; the workflow executes when published.
+The recorded runs were made with Python 3.13 on a Windows CPU. Tests and replay also run on Linux. Model-free replay does not require downloaded weights. The live app requires a user-supplied OpenAI API key.

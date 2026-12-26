@@ -18,6 +18,11 @@ REVIEW = ROOT/'heldout-judgments-v1'
 ARTIFACTS = not (RUN/'run.json').exists()
 
 
+def text_of(path):
+    """File text without its line-ending style, which depends on the system that wrote it."""
+    return path.read_bytes().replace(b'\r\n', b'\n')
+
+
 def write_rows(path, rows):
     path.write_text(''.join(json.dumps(row)+'\n' for row in rows), encoding='utf-8')
 
@@ -123,6 +128,6 @@ def test_final_metrics_reproduce_exactly(tmp_path):
     run(ROOT, RUN, REVIEW, output)
     saved = ROOT/'runs/heldout-metrics-v1'
     for name in ('summary.json', 'per_question.json', 'run.json', 'REPORT.md'):
-        assert (output/name).read_bytes() == (saved/name).read_bytes()
+        assert text_of(output/name) == text_of(saved/name)
     with pytest.raises(ValueError, match='new empty'):
         run(ROOT, RUN, REVIEW, output)

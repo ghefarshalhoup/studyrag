@@ -13,6 +13,11 @@ from evaluation.run_metrics import evaluate, load_inputs, read_jsonl, run
 PILOT = Path(__file__).resolve().parents[1] / 'evaluation/pilot'
 
 
+def text_of(path):
+    """File text without its line-ending style, which depends on the system that wrote it."""
+    return path.read_bytes().replace(b'\r\n', b'\n')
+
+
 def test_graded_gain_discount_and_supporting_vs_direct_reciprocal_rank():
     scores = score_ranking(['context', 'irrelevant', 'answer'],
                            {'context': 1, 'irrelevant': 0, 'answer': 2, 'unretrieved': 1}, k=3)
@@ -164,7 +169,7 @@ def test_report_reproduces_saved_artifacts_without_a_model(tmp_path):
     saved = PILOT/'runs/metrics-v1'
     assert summary == json.loads((saved/'summary.json').read_text())
     for name in ('summary.json', 'per_question.json', 'REPORT.md', 'run.json'):
-        assert (tmp_path/'metrics'/name).read_bytes() == (saved/name).read_bytes()
+        assert text_of(tmp_path/'metrics'/name) == text_of(saved/name)
     with pytest.raises(ValueError, match='not empty'):
         run(*paths(), tmp_path/'metrics')
     with pytest.raises(ValueError, match='input directory'):
