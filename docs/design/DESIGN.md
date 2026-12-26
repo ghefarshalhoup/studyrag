@@ -6,7 +6,7 @@ Visual World: **Nocturnal Conservatory Library** — a quiet, evidence-first rea
 
 ## 1. Colour System (6 Core Roles, 1 Locked Accent)
 
-Never use pure black (`#000000`), flat gray (`#888888`), AI-purple gradients, or zero-offset neon halos. Secondary text is always tinted toward the forest-slate ground.
+Never use pure black (`#000000`), flat gray (`#888888`), purple gradients, or zero-offset neon halos. Secondary text is always tinted toward the forest-slate ground.
 
 | Role | Token | Value | Usage & Contrast Rule |
 |---|---|---|---|

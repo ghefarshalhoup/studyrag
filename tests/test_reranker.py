@@ -18,6 +18,11 @@ RERANKER = ROOT/'runs/reranker-v1'
 JUDGMENTS = ROOT/'reranker-judgments-v1'
 
 
+def text_of(path):
+    """File text without its line-ending style, which depends on the system that wrote it."""
+    return path.read_bytes().replace(b'\r\n', b'\n')
+
+
 @dataclass(frozen=True)
 class Candidate:
     chunk_id: str
@@ -181,6 +186,6 @@ def test_expanded_metrics_reproduce_every_artifact(tmp_path):
     assert summary['top_10_judgment_coverage'] == 1
     saved = ROOT/'runs/reranker-metrics-v1'
     for name in ('summary.json', 'per_question.json', 'run.json', 'REPORT.md'):
-        assert (output/name).read_bytes() == (saved/name).read_bytes()
+        assert text_of(output/name) == text_of(saved/name)
     with pytest.raises(ValueError, match='new empty'):
         run(ROOT, RERANKER, JUDGMENTS, output)

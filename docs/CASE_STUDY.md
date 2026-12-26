@@ -4,7 +4,7 @@
 
 A document assistant has two distinct responsibilities: retrieve useful evidence and handle the resulting answer state correctly. A more elaborate retrieval pipeline can improve a development score while making the application slower or failing on different questions.
 
-StudyRAG combines a Python/LangGraph document assistant with a separate, reproducible retrieval evaluation. The work started as an M.Sc. course project and was extended into an engineering portfolio project.
+StudyRAG combines a Python/LangGraph document assistant with a separate, reproducible retrieval evaluation. The work started as an M.Sc. course project and was later extended.
 
 ## What the implementation demonstrates
 

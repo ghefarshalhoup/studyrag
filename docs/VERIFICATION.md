@@ -1,6 +1,6 @@
 # Package verification
 
-The portfolio package was checked locally on **2026-11-04**, using Python 3.13.5 on Windows CPU.
+The package was checked locally on **2026-11-04**, using Python 3.13.5 on Windows CPU.
 
 - Installed the captured application/evaluation dependencies into a fresh environment. Optional plotting dependencies were installed to regenerate the results figure.
 - Ran the application, evaluation and packaging suite: **124 passed**.
@@ -12,7 +12,7 @@ The portfolio package was checked locally on **2026-11-04**, using Python 3.13.5
 - Recomputed and byte-compared all four final scoring artifacts: `summary.json`, `per_question.json`, `run.json` and `REPORT.md`.
 - Checked the new README/documentation links and parsed the CI workflow.
 
-No paid model/API calls were made during package verification. Live OpenAI answer generation was not tested. The frozen evaluation inputs and implementation files were not modified by the portfolio packaging.
+No paid model/API calls were made during package verification. Live OpenAI answer generation was not tested. The frozen evaluation inputs and implementation files were not modified by the packaging.
 
 The [GitHub Actions workflow](../.github/workflows/ci.yml) is prepared for pushes and pull requests, with the official [checkout](https://github.com/actions/checkout) and [setup-python](https://github.com/actions/setup-python) actions pinned to commits. A GitHub-hosted CI run is pending publication; the local checks above are not a claim that hosted CI has already run.
 

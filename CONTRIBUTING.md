@@ -2,7 +2,7 @@
 
 Use Python 3.13 and install `requirements-dev-lock.txt` in a fresh virtual environment. Run:
 
-```powershell
+```bash
 python -m pytest tests evaluation/pilot/test_dataset.py
 python examples/offline_agent_demo.py
 python -m evaluation.run_holdout --verify
@@ -18,7 +18,7 @@ The final comparison is retrieval-only, with AI-reviewed pooled labels. Keep tho
 
 ## Figures and source archive
 
-```powershell
+```bash
 python -m pip install -r requirements-figures.txt
 python scripts/render_results.py
 python scripts/package_source.py --output dist/studyrag-source.zip

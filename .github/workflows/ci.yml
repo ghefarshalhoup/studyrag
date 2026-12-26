@@ -11,7 +11,11 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     env:
       PYTHONDONTWRITEBYTECODE: "1"
@@ -40,3 +44,19 @@ jobs:
         run: python -m evaluation.run_holdout --verify
       - name: Build the public-source package
         run: python scripts/package_source.py --output dist/studyrag-source.zip
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install the web app
+        run: npm ci
+      - name: Type-check and build the web app
+        run: npm run build
